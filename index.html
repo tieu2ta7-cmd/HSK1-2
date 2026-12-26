@@ -39,6 +39,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     html, body {
+      overscroll-behavior-y: contain;
       height: 100%;
       width: 100%;
       overflow: hidden;
@@ -1949,6 +1950,10 @@
           <select id="ttsVoiceSelect" class="tts-voice-select" aria-label="Chọn giọng đọc">
             <option value="google_zh_cn">Google (CN)</option>
             <option value="google_zh_tw">Google (TW)</option>
+            <option value="google_zh_hk">Google (HK Quảng Đông)</option>
+            <option value="youdao_zh_cn">Youdao (CN)</option>
+            <option value="preset_deep">Giọng Trầm (máy)</option>
+            <option value="preset_bright">Giọng Cao (máy)</option>
           </select>
         </label>
         <label class="tts-rate-wrap" title="Tốc độ phát âm">
@@ -4006,6 +4011,26 @@
       optTw.textContent = 'Google (TW)';
       ttsVoiceSelect.appendChild(optTw);
 
+      const optHk = document.createElement('option');
+      optHk.value = 'google_zh_hk';
+      optHk.textContent = 'Google (HK Quảng Đông)';
+      ttsVoiceSelect.appendChild(optHk);
+
+      const optYd = document.createElement('option');
+      optYd.value = 'youdao_zh_cn';
+      optYd.textContent = 'Youdao (CN)';
+      ttsVoiceSelect.appendChild(optYd);
+
+      const optDeep = document.createElement('option');
+      optDeep.value = 'preset_deep';
+      optDeep.textContent = 'Giọng Trầm (máy)';
+      ttsVoiceSelect.appendChild(optDeep);
+
+      const optBright = document.createElement('option');
+      optBright.value = 'preset_bright';
+      optBright.textContent = 'Giọng Cao (máy)';
+      ttsVoiceSelect.appendChild(optBright);
+
       voices.forEach(v => {
         const opt = document.createElement('option');
         const id = v.voiceURI || v.name;
@@ -4040,7 +4065,7 @@
       });
     }
 
-    function speakChineseOffline(text, preferredVoiceId) {
+    function speakChineseOffline(text, preferredVoiceId, customPitch) {
       if (!('speechSynthesis' in window) || !text) return;
       try {
         window.speechSynthesis.cancel();
@@ -4053,10 +4078,17 @@
         if (matched) {
           utter.voice = matched;
           utter.lang = matched.lang || 'zh-CN';
+        } else if (currentTtsVoice === 'google_zh_tw') {
+          utter.lang = 'zh-TW';
+        } else if (currentTtsVoice === 'google_zh_hk') {
+          utter.lang = 'zh-HK';
         } else {
-          utter.lang = currentTtsVoice === 'google_zh_tw' ? 'zh-TW' : 'zh-CN';
+          utter.lang = 'zh-CN';
         }
         utter.rate = currentTtsRate;
+        if (typeof customPitch === 'number' && customPitch > 0) {
+          utter.pitch = customPitch;
+        }
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
@@ -4076,22 +4108,54 @@
         speakChineseOffline(q, currentTtsVoice.slice(7));
         return;
       }
-
-      const tl = currentTtsVoice === 'google_zh_tw' ? 'zh-TW' : 'zh-CN';
-      const ttsUrl = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=' + tl + '&client=tw-ob&q=' + encodeURIComponent(q);
-      try {
-        const audio = new Audio(ttsUrl);
-        audio.preservesPitch = true;
-        audio.playbackRate = currentTtsRate;
-        activeDictAudio = audio;
-        const p = audio.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => speakChineseOffline(q));
-        }
-        audio.onerror = () => speakChineseOffline(q);
-      } catch (e) {
-        speakChineseOffline(q);
+      if (currentTtsVoice === 'preset_deep') {
+        speakChineseOffline(q, null, 0.78);
+        return;
       }
+      if (currentTtsVoice === 'preset_bright') {
+        speakChineseOffline(q, null, 1.24);
+        return;
+      }
+
+      function playGoogleFallback(textToPlay, langCode) {
+        const gUrl = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=' + (langCode || 'zh-CN') + '&client=tw-ob&q=' + encodeURIComponent(textToPlay);
+        try {
+          const audio = new Audio(gUrl);
+          audio.preservesPitch = true;
+          audio.playbackRate = currentTtsRate;
+          activeDictAudio = audio;
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => speakChineseOffline(textToPlay));
+          }
+          audio.onerror = () => speakChineseOffline(textToPlay);
+        } catch (e) {
+          speakChineseOffline(textToPlay);
+        }
+      }
+
+      if (currentTtsVoice === 'youdao_zh_cn') {
+        const ydUrl = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(q) + '&type=1&le=zh';
+        try {
+          const audio = new Audio(ydUrl);
+          audio.preservesPitch = true;
+          audio.playbackRate = currentTtsRate;
+          activeDictAudio = audio;
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => playGoogleFallback(q, 'zh-CN'));
+          }
+          audio.onerror = () => playGoogleFallback(q, 'zh-CN');
+        } catch (e) {
+          playGoogleFallback(q, 'zh-CN');
+        }
+        return;
+      }
+
+      const tl = currentTtsVoice === 'google_zh_tw'
+        ? 'zh-TW'
+        : (currentTtsVoice === 'google_zh_hk' ? 'zh-HK' : 'zh-CN');
+      playGoogleFallback(q, tl);
     }
 
     function renderDictLessonBar() {
