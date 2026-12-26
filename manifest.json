@@ -1,0 +1,25 @@
+{
+  "name": "汉语",
+  "short_name": "汉语",
+  "description": "Ứng dụng học tiếng Trung HSK1 & HSK2: Đánh máy, nghe, từ điển, flashcard, luyện viết & 214 bộ thủ.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f4e78",
+  "theme_color": "#1f4e78",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
