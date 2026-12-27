@@ -8757,7 +8757,15 @@
     // Register Service Worker so Chrome Android triggers native Add to Home Screen / Install prompt
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        let refreshingForUpdate = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshingForUpdate) return;
+          refreshingForUpdate = true;
+          try { window.location.reload(); } catch (e) {}
+        });
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+          if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
     dictTypeWordsBtn.addEventListener('click', () => setDictType('words'));
