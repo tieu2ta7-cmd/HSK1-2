@@ -1613,6 +1613,242 @@
       cursor: pointer;
     }
 
+    .fc-btn-pron {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1.5px solid #fca5a5;
+    }
+    .fc-btn-pron.active,
+    .fc-btn-pron.listening {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+    .fc-pron-panel {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .fc-pron-panel.show {
+      display: flex;
+    }
+    .fc-pron-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fc-pron-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .fc-pron-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .fc-pron-badge.listening {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .fc-pron-badge.good {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .fc-pron-badge.mid {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .fc-pron-badge.low {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .fc-pron-target {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #1e3a8a;
+      min-height: 36px;
+    }
+    .fc-pron-ch {
+      padding: 2px 5px;
+      border-radius: 7px;
+      background: #f8fafc;
+      line-height: 1.35;
+    }
+    .fc-pron-ch.punct {
+      padding: 2px 1px;
+      background: transparent;
+      color: #64748b;
+    }
+    .fc-pron-ch.lv-green {
+      color: #15803d;
+      background: #dcfce7;
+    }
+    .fc-pron-ch.lv-blue {
+      color: #1d4ed8;
+      background: #dbeafe;
+    }
+    .fc-pron-ch.lv-yellow {
+      color: #a16207;
+      background: #fef9c3;
+    }
+    .fc-pron-ch.lv-gray {
+      color: #475569;
+      background: #e2e8f0;
+    }
+    .fc-pron-ch.lv-red {
+      color: #b91c1c;
+      background: #fee2e2;
+      text-decoration: underline wavy #dc2626;
+    }
+    .fc-pron-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .fc-pron-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .fc-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .fc-dot.green { background: #16a34a; }
+    .fc-dot.blue { background: #2563eb; }
+    .fc-dot.yellow { background: #ca8a04; }
+    .fc-dot.gray { background: #94a3b8; }
+    .fc-dot.red { background: #dc2626; }
+    .fc-pron-score-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fc-pron-score-num {
+      font-size: 22px;
+      font-weight: 800;
+      min-width: 56px;
+      text-align: center;
+      color: #0f172a;
+    }
+    .fc-pron-bar-wrap {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fc-pron-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #16a34a;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .fc-pron-heard {
+      font-size: 12.5px;
+      color: #334155;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 10px;
+      text-align: center;
+      min-height: 32px;
+    }
+    .fc-pron-controls {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .fc-pron-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .fc-pron-btn.record {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+      flex: 1;
+      min-width: 130px;
+    }
+    .fc-pron-btn.record.listening {
+      background: #991b1b;
+      border-color: #991b1b;
+    }
+    .fc-pron-fallback {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+      margin-top: 2px;
+    }
+    .fc-pron-fb-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .fc-pron-lang {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .fc-pron-meter-wrap {
+      flex: 1;
+      min-width: 70px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fc-pron-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: #16a34a;
+      transition: width 0.08s linear;
+    }
+    .fc-pron-audio {
+      width: 100%;
+      height: 36px;
+      display: none;
+    }
+    .fc-pron-note {
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.35;
+    }
+
     .fc-overlay {
       position: fixed;
       inset: 0;
@@ -2400,10 +2636,48 @@
             <button type="button" class="fc-wbtn" id="fcToggleGhostBtn">Mờ: Bật</button>
           </div>
         </div>
+        <div class="fc-pron-panel" id="fcPronPanel">
+          <div class="fc-pron-top">
+            <span class="fc-pron-title">🎤 Đánh giá phát âm</span>
+            <span class="fc-pron-badge" id="fcPronBadge">Sẵn sàng</span>
+          </div>
+          <div class="fc-pron-target" id="fcPronTarget"></div>
+          <div class="fc-pron-legend" id="fcPronLegend">
+            <span><i class="fc-dot green"></i>Chuẩn</span>
+            <span><i class="fc-dot blue"></i>Khá</span>
+            <span><i class="fc-dot yellow"></i>Gần đúng</span>
+            <span><i class="fc-dot gray"></i>Bỏ sót</span>
+            <span><i class="fc-dot red"></i>Sai</span>
+          </div>
+          <div class="fc-pron-score-row" id="fcPronScoreRow" style="display:none;">
+            <div class="fc-pron-score-num" id="fcPronScoreNum">0%</div>
+            <div class="fc-pron-bar-wrap"><div class="fc-pron-bar-fill" id="fcPronBarFill"></div></div>
+          </div>
+          <div class="fc-pron-heard" id="fcPronHeard">Bấm nút đỏ bên dưới rồi đọc to từ/câu tiếng Trung.</div>
+          <div class="fc-pron-controls">
+            <button type="button" class="fc-pron-btn record" id="fcPronRecBtn">🎤 Bấm để đọc</button>
+            <button type="button" class="fc-pron-btn" id="fcPronSampleBtn">🔊 Mẫu</button>
+            <button type="button" class="fc-pron-btn" id="fcPronCloseBtn">✕</button>
+          </div>
+          <div class="fc-pron-fallback">
+            <div class="fc-pron-fb-row">
+              <select class="fc-pron-lang" id="fcPronLang" title="Mã ngôn ngữ nhận diện">
+                <option value="zh-CN">zh-CN</option>
+                <option value="cmn-Hans-CN">cmn-Hans-CN</option>
+                <option value="zh">zh</option>
+              </select>
+              <button type="button" class="fc-pron-btn" id="fcSelfRecBtn">🔴 Ghi âm tự nghe</button>
+              <div class="fc-pron-meter-wrap" title="Mức âm lượng micro"><div class="fc-pron-meter-fill" id="fcPronMeter"></div></div>
+            </div>
+            <audio class="fc-pron-audio" id="fcPronAudio" controls playsinline></audio>
+          </div>
+          <div class="fc-pron-note">Chấm theo độ khớp chữ Hán từ nhận diện giọng nói của trình duyệt (HTTPS). Nếu máy báo aborted, hãy thử đổi mã ngôn ngữ hoặc dùng <b>Ghi âm tự nghe</b> đối chiếu với <b>Mẫu</b>. • Mic v4</div>
+        </div>
         <div class="fc-actions">
           <button type="button" class="fc-btn fc-btn-speak" id="fcSpeakBtn">🔊 Nghe</button>
           <button type="button" class="fc-btn fc-btn-flip" id="fcFlipBtn">Lật thẻ</button>
           <button type="button" class="fc-btn fc-btn-write" id="fcWriteToggleBtn">✍️ Viết</button>
+          <button type="button" class="fc-btn fc-btn-pron" id="fcPronToggleBtn">🎤 Đọc</button>
           <a class="fc-btn" id="fcLinkBtn" href="#" target="_blank" rel="noopener noreferrer">Link ↗</a>
         </div>
         <div class="fc-nav">
@@ -4787,6 +5061,7 @@
     }
 
     function setFcWriteMode(enabled) {
+      if (enabled && typeof isFcPronMode !== 'undefined' && isFcPronMode) setFcPronMode(false);
       isFcWriteMode = !!enabled;
       fcWriteToggleBtn.classList.toggle('active', isFcWriteMode);
       fcWriteToggleBtn.textContent = isFcWriteMode ? '↩ Xem thẻ' : '✍️ Viết';
@@ -4847,6 +5122,8 @@
     });
 
     function renderFlashcard() {
+      if (typeof stopFcPronListening === 'function') stopFcPronListening();
+      if (typeof isFcPronMode !== 'undefined' && isFcPronMode) resetFcPronView();
       const entry = currentDictMatches[currentFcIdx];
       if (!entry) return;
       const { lesson, type, item } = entry;
@@ -4873,6 +5150,520 @@
       }
     }
 
+    // --- Pronunciation Assessment inside Flashcard (Web Speech API zh-CN) ---
+    const fcPronToggleBtn = document.getElementById('fcPronToggleBtn');
+    const fcPronPanel = document.getElementById('fcPronPanel');
+    const fcPronBadge = document.getElementById('fcPronBadge');
+    const fcPronTarget = document.getElementById('fcPronTarget');
+    const fcPronScoreRow = document.getElementById('fcPronScoreRow');
+    const fcPronScoreNum = document.getElementById('fcPronScoreNum');
+    const fcPronBarFill = document.getElementById('fcPronBarFill');
+    const fcPronHeard = document.getElementById('fcPronHeard');
+    const fcPronRecBtn = document.getElementById('fcPronRecBtn');
+    const fcPronSampleBtn = document.getElementById('fcPronSampleBtn');
+    const fcPronCloseBtn = document.getElementById('fcPronCloseBtn');
+
+    let isFcPronMode = false;
+    let fcRecognition = null;
+    let isFcPronListening = false;
+
+    function getSpeechRecognitionCtor() {
+      return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    }
+
+    function isScoreChar(ch) {
+      return /[\u4e00-\u9fff0-9A-Za-z]/.test(ch);
+    }
+
+    function normalizeZhForScore(text) {
+      return Array.from(text || '').filter(isScoreChar).join('').toLowerCase();
+    }
+
+    function getBasePinyinChar(ch) {
+      try {
+        if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
+          return (window.pinyinPro.pinyin(ch, { toneType: 'none', type: 'string' }) || '').toLowerCase().trim();
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    // Build Needleman-Wunsch-like alignment returning a 5-color tier for every scoreable char in targetText
+    // Tiers: 'green' (1.0), 'blue' (0.85), 'yellow' (0.6), 'gray' (0.0 omitted), 'red' (0.0 wrong)
+    function computeFiveLevelPron(targetText, alternatives, confidence) {
+      const targetRaw = Array.from(targetText || '');
+      const tChars = targetRaw.filter(isScoreChar).map(c => c.toLowerCase());
+      if (!tChars.length) return { score: 0, tokens: [] };
+
+      const alts = (alternatives && alternatives.length ? alternatives : [''])
+        .map(a => Array.from(normalizeZhForScore(a)));
+      const primary = alts[0] || [];
+      const secondarySet = new Set();
+      for (let k = 1; k < alts.length; k++) {
+        alts[k].forEach(c => secondarySet.add(c));
+      }
+
+      const conf = (typeof confidence === 'number' && confidence > 0) ? confidence : 0.85;
+      const m = tChars.length;
+      const n = primary.length;
+
+      // DP alignment between tChars (target) and primary (spoken)
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 1; i <= m; i++) dp[i][0] = i * 1;
+      for (let j = 1; j <= n; j++) dp[0][j] = j * 1;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const same = tChars[i - 1] === primary[j - 1];
+          let subCost = same ? 0 : 1.15;
+          if (!same) {
+            const pT = getBasePinyinChar(tChars[i - 1]);
+            const pS = getBasePinyinChar(primary[j - 1]);
+            if (pT && pS && pT === pS) subCost = 0.5;
+          }
+          dp[i][j] = Math.min(
+            dp[i - 1][j - 1] + subCost,
+            dp[i - 1][j] + 1,   // omitted (gray)
+            dp[i][j - 1] + 1    // extra spoken char
+          );
+        }
+      }
+
+      const charResults = new Array(m);
+      let i = m, j = n;
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0) {
+          const tc = tChars[i - 1];
+          const sc = primary[j - 1];
+          const same = tc === sc;
+          const pT = same ? '' : getBasePinyinChar(tc);
+          const pS = same ? '' : getBasePinyinChar(sc);
+          const sameBasePy = !same && pT && pS && pT === pS;
+          const subCost = same ? 0 : (sameBasePy ? 0.5 : 1.15);
+
+          if (Math.abs(dp[i][j] - (dp[i - 1][j - 1] + subCost)) < 1e-6) {
+            if (same) {
+              if (conf >= 0.72) {
+                charResults[i - 1] = { tier: 'green', weight: 1.0, hint: 'Chuẩn' };
+              } else {
+                charResults[i - 1] = { tier: 'blue', weight: 0.85, hint: 'Khá chuẩn (độ tin cậy vừa)' };
+              }
+            } else if (secondarySet.has(tc)) {
+              charResults[i - 1] = { tier: 'blue', weight: 0.85, hint: `Khá chuẩn (nghe gần thành "${sc}")` };
+            } else if (sameBasePy) {
+              charResults[i - 1] = { tier: 'yellow', weight: 0.6, hint: `Gần đúng / lệch thanh (nghe "${sc}")` };
+            } else {
+              charResults[i - 1] = { tier: 'red', weight: 0.0, hint: `Đọc sai (nghe thành "${sc}")` };
+            }
+            i--; j--;
+            continue;
+          }
+        }
+        if (i > 0 && Math.abs(dp[i][j] - (dp[i - 1][j] + 1)) < 1e-6) {
+          const tc = tChars[i - 1];
+          if (secondarySet.has(tc)) {
+            charResults[i - 1] = { tier: 'yellow', weight: 0.6, hint: 'Gần đúng (nghe thoáng qua)' };
+          } else {
+            charResults[i - 1] = { tier: 'gray', weight: 0.0, hint: 'Bỏ sót / chưa nghe rõ' };
+          }
+          i--;
+        } else {
+          j--;
+        }
+      }
+
+      // Compute weighted percentage
+      let sum = 0;
+      for (let k = 0; k < m; k++) {
+        sum += (charResults[k] ? charResults[k].weight : 0);
+      }
+      const score = Math.round((sum / m) * 100);
+
+      // Re-inject punctuation & spacing so the FULL sentence is shown cleanly
+      const tokens = [];
+      let ci = 0;
+      targetRaw.forEach(rawCh => {
+        if (isScoreChar(rawCh)) {
+          const r = charResults[ci++] || { tier: 'gray', weight: 0, hint: 'Bỏ sót' };
+          tokens.push({ ch: rawCh, isPunct: false, tier: r.tier, hint: r.hint });
+        } else {
+          tokens.push({ ch: rawCh, isPunct: true, tier: 'punct', hint: '' });
+        }
+      });
+      return { score, tokens };
+    }
+
+    function renderPronTargetNeutral(targetText) {
+      const chars = Array.from(targetText || '');
+      fcPronTarget.innerHTML = '';
+      chars.forEach(ch => {
+        const sp = document.createElement('span');
+        sp.className = isScoreChar(ch) ? 'fc-pron-ch' : 'fc-pron-ch punct';
+        sp.textContent = ch;
+        fcPronTarget.appendChild(sp);
+      });
+    }
+
+    function resetFcPronView() {
+      const entry = currentDictMatches[currentFcIdx];
+      const targetText = entry && entry.item ? (entry.item.zh || '') : '';
+      renderPronTargetNeutral(targetText);
+      fcPronScoreRow.style.display = 'none';
+      fcPronBarFill.style.width = '0%';
+      fcPronBadge.className = 'fc-pron-badge';
+      fcPronBadge.style.background = '';
+      fcPronBadge.style.color = '';
+      fcPronBadge.textContent = 'Sẵn sàng';
+      fcPronHeard.textContent = 'Bấm nút đỏ bên dưới rồi đọc to từ/câu tiếng Trung.';
+      fcPronRecBtn.textContent = '🎤 Bấm để đọc';
+      fcPronRecBtn.classList.remove('listening');
+      if (fcPronToggleBtn) fcPronToggleBtn.classList.remove('listening');
+    }
+
+    function stopFcPronListening() {
+      if (typeof stopSelfRecording === 'function') stopSelfRecording();
+      if (fcRecognition && isFcPronListening) {
+        try { fcRecognition.stop(); } catch (e) {}
+      }
+      isFcPronListening = false;
+      if (fcPronRecBtn) {
+        fcPronRecBtn.textContent = '🎤 Bấm để đọc';
+        fcPronRecBtn.classList.remove('listening');
+      }
+      if (fcPronToggleBtn) fcPronToggleBtn.classList.remove('listening');
+    }
+
+    function setFcPronMode(open) {
+      isFcPronMode = open;
+      if (!fcPronPanel) return;
+      if (open && isFcWriteMode) setFcWriteMode(false);
+      fcPronPanel.classList.toggle('show', open);
+      if (fcPronToggleBtn) fcPronToggleBtn.classList.toggle('active', open);
+      if (open) {
+        resetFcPronView();
+      } else {
+        stopFcPronListening();
+      }
+    }
+
+    function resetPronRecBtn() {
+      isFcPronListening = false;
+      if (fcPronRecBtn) {
+        fcPronRecBtn.textContent = '🎤 Bấm để đọc';
+        fcPronRecBtn.classList.remove('listening');
+      }
+      if (fcPronToggleBtn) fcPronToggleBtn.classList.remove('listening');
+    }
+
+    function launchSpeechRecog(targetText) {
+      const Ctor = getSpeechRecognitionCtor();
+      try {
+        const recog = new Ctor();
+        fcRecognition = recog;
+        const langSel = document.getElementById('fcPronLang');
+        recog.lang = (langSel && langSel.value) ? langSel.value : 'zh-CN';
+        recog.continuous = false;
+        recog.interimResults = true;
+        recog.maxAlternatives = 5;
+        let gotFinal = false;
+
+        recog.onresult = (event) => {
+          let alts = [];
+          let confidence = 0.85;
+          let isFinal = false;
+          for (let r = event.resultIndex; r < event.results.length; r++) {
+            const res = event.results[r];
+            if (res.isFinal) isFinal = true;
+            if (r === event.results.length - 1) {
+              for (let a = 0; a < res.length; a++) {
+                const cand = (res[a].transcript || '').trim();
+                if (cand) alts.push(cand);
+              }
+              if (res[0] && typeof res[0].confidence === 'number' && res[0].confidence > 0) {
+                confidence = res[0].confidence;
+              }
+            }
+          }
+          if (!alts.length) return;
+
+          fcPronHeard.textContent = `Máy nghe được: "${alts[0]}"`;
+          if (isFinal) {
+            gotFinal = true;
+            const graded = computeFiveLevelPron(targetText, alts, confidence);
+            fcPronTarget.innerHTML = '';
+            graded.tokens.forEach(tok => {
+              const sp = document.createElement('span');
+              sp.className = tok.isPunct ? 'fc-pron-ch punct' : ('fc-pron-ch lv-' + tok.tier);
+              sp.textContent = tok.ch;
+              if (tok.hint) sp.title = tok.hint;
+              fcPronTarget.appendChild(sp);
+            });
+            fcPronScoreRow.style.display = 'flex';
+            fcPronScoreNum.textContent = `${graded.score}%`;
+            fcPronBarFill.style.width = `${graded.score}%`;
+            if (graded.score >= 85) {
+              fcPronBarFill.style.background = '#16a34a';
+              fcPronBadge.className = 'fc-pron-badge good';
+              fcPronBadge.style.background = '';
+              fcPronBadge.style.color = '';
+              fcPronBadge.textContent = 'Xuất sắc!';
+            } else if (graded.score >= 70) {
+              fcPronBarFill.style.background = '#2563eb';
+              fcPronBadge.className = 'fc-pron-badge';
+              fcPronBadge.style.background = '#dbeafe';
+              fcPronBadge.style.color = '#1d4ed8';
+              fcPronBadge.textContent = 'Khá chuẩn';
+            } else if (graded.score >= 50) {
+              fcPronBarFill.style.background = '#ca8a04';
+              fcPronBadge.className = 'fc-pron-badge mid';
+              fcPronBadge.style.background = '';
+              fcPronBadge.style.color = '';
+              fcPronBadge.textContent = 'Gần đúng';
+            } else {
+              fcPronBarFill.style.background = '#dc2626';
+              fcPronBadge.className = 'fc-pron-badge low';
+              fcPronBadge.style.background = '';
+              fcPronBadge.style.color = '';
+              fcPronBadge.textContent = 'Cần luyện thêm';
+            }
+          }
+        };
+
+        recog.onerror = (ev) => {
+          resetPronRecBtn();
+          fcPronBadge.className = 'fc-pron-badge low';
+          fcPronBadge.style.background = '';
+          fcPronBadge.style.color = '';
+          const code = ev && ev.error ? ev.error : 'unknown';
+          if (code === 'not-allowed' || code === 'service-not-allowed') {
+            fcPronBadge.textContent = 'Chưa cấp quyền';
+            fcPronHeard.textContent = `Trình duyệt chặn micro (${code}). Bấm biểu tượng ổ khóa cạnh thanh địa chỉ → Quyền → bật Micrô, rồi tải lại trang.`;
+          } else if (code === 'audio-capture') {
+            fcPronBadge.textContent = 'Không thấy mic';
+            fcPronHeard.textContent = 'Không tìm thấy micro hoặc micro đang bị ứng dụng khác chiếm dụng.';
+          } else if (code === 'no-speech') {
+            fcPronBadge.textContent = 'Chưa nghe thấy';
+            fcPronHeard.textContent = 'Chưa nghe thấy giọng nói. Bấm đọc lại và nói gần micro hơn.';
+          } else if (code === 'network') {
+            fcPronBadge.textContent = 'Lỗi mạng';
+            fcPronHeard.textContent = 'Bộ nhận diện giọng nói cần kết nối mạng ổn định (hoặc dịch vụ Google trên máy đang bị chặn).';
+          } else if (code === 'language-not-supported') {
+            fcPronBadge.textContent = 'Thiếu gói zh-CN';
+            fcPronHeard.textContent = 'Thiết bị chưa hỗ trợ nhận diện tiếng Trung (zh-CN).';
+          } else if (code === 'aborted') {
+            fcPronBadge.className = 'fc-pron-badge';
+            fcPronBadge.textContent = 'Đã dừng';
+            fcPronHeard.textContent = 'Phiên nghe bị ngắt giữa chừng (aborted). Bấm nút đỏ để đọc lại.';
+          } else {
+            fcPronBadge.textContent = 'Lỗi micro';
+            fcPronHeard.textContent = `Lỗi nhận diện giọng nói (${code}). Hãy đóng app khác đang dùng mic rồi thử lại.`;
+          }
+        };
+
+        recog.onend = () => {
+          resetPronRecBtn();
+          if (!gotFinal && fcPronBadge.textContent === 'Đang nghe...') {
+            fcPronBadge.className = 'fc-pron-badge';
+            fcPronBadge.style.background = '';
+            fcPronBadge.style.color = '';
+            fcPronBadge.textContent = 'Sẵn sàng';
+          }
+        };
+
+        recog.start();
+      } catch (err) {
+        resetPronRecBtn();
+        fcPronBadge.className = 'fc-pron-badge low';
+        fcPronBadge.style.background = '';
+        fcPronBadge.style.color = '';
+        fcPronBadge.textContent = 'Lỗi';
+        fcPronHeard.textContent = `Không khởi động được nhận diện giọng nói (${err && err.name ? err.name : 'Error'}). Hãy thử tải lại trang.`;
+      }
+    }
+
+    function startFcPronListening() {
+      if (!window.isSecureContext) {
+        fcPronBadge.className = 'fc-pron-badge low';
+        fcPronBadge.style.background = '';
+        fcPronBadge.style.color = '';
+        fcPronBadge.textContent = 'Cần HTTPS';
+        fcPronHeard.textContent = `Đang mở qua "${location.protocol}". Trình duyệt chỉ cho phép micro trên https:// (có chữ "s", ví dụ https://tieu2ta7-cmd.github.io/...).`;
+        return;
+      }
+
+      const Ctor = getSpeechRecognitionCtor();
+      if (!Ctor) {
+        fcPronBadge.className = 'fc-pron-badge low';
+        fcPronBadge.style.background = '';
+        fcPronBadge.style.color = '';
+        fcPronBadge.textContent = 'Không hỗ trợ';
+        fcPronHeard.textContent = 'Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Hãy mở bằng Chrome hoặc Edge.';
+        return;
+      }
+
+      const entry = currentDictMatches[currentFcIdx];
+      const targetText = entry && entry.item ? (entry.item.zh || '') : '';
+      if (!targetText) return;
+
+      if (isFcPronListening) {
+        stopFcPronListening();
+        return;
+      }
+
+      // Stop any active TTS/audio so Android releases audio focus for the mic
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      try { if (typeof ttsAudio !== 'undefined' && ttsAudio) { ttsAudio.pause(); } } catch (e) {}
+
+      // Clean up any previous recognition instance
+      if (fcRecognition) {
+        try { fcRecognition.onend = null; fcRecognition.onerror = null; fcRecognition.abort(); } catch (e) {}
+        fcRecognition = null;
+      }
+
+      renderPronTargetNeutral(targetText);
+      fcPronScoreRow.style.display = 'none';
+      fcPronBadge.className = 'fc-pron-badge listening';
+      fcPronBadge.style.background = '';
+      fcPronBadge.style.color = '';
+      fcPronBadge.textContent = 'Đang nghe...';
+      fcPronHeard.textContent = '🎙️ Hãy đọc rõ tiếng Trung vào micro...';
+      fcPronRecBtn.textContent = '⏹ Đang nghe (bấm dừng)';
+      fcPronRecBtn.classList.add('listening');
+      if (fcPronToggleBtn) fcPronToggleBtn.classList.add('listening');
+      isFcPronListening = true;
+
+      // Start SpeechRecognition directly inside the click gesture (avoids getUserMedia hardware collision on Android Chrome)
+      launchSpeechRecog(targetText);
+    }
+
+    // --- Direct Mic Recording & Live Volume Meter (works even if SpeechRecognition aborts) ---
+    const fcSelfRecBtn = document.getElementById('fcSelfRecBtn');
+    const fcPronMeter = document.getElementById('fcPronMeter');
+    const fcPronAudio = document.getElementById('fcPronAudio');
+    let fcMediaRecorder = null;
+    let fcMediaStream = null;
+    let fcAudioChunks = [];
+    let fcAudioUrl = '';
+    let fcMeterRaf = 0;
+    let fcAudioCtx = null;
+
+    function stopSelfRecording() {
+      if (fcMeterRaf) { cancelAnimationFrame(fcMeterRaf); fcMeterRaf = 0; }
+      if (fcPronMeter) fcPronMeter.style.width = '0%';
+      if (fcMediaRecorder && fcMediaRecorder.state !== 'inactive') {
+        try { fcMediaRecorder.stop(); } catch (e) {}
+      }
+      if (fcMediaStream) {
+        try { fcMediaStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        fcMediaStream = null;
+      }
+      if (fcAudioCtx) {
+        try { fcAudioCtx.close(); } catch (e) {}
+        fcAudioCtx = null;
+      }
+      if (fcSelfRecBtn) fcSelfRecBtn.textContent = '🔴 Ghi âm tự nghe';
+    }
+
+    function startSelfRecording() {
+      if (fcMediaRecorder && fcMediaRecorder.state === 'recording') {
+        stopSelfRecording();
+        return;
+      }
+      if (fcRecognition && isFcPronListening) { try { fcRecognition.stop(); } catch (e) {} }
+      isFcPronListening = false;
+      if (fcPronRecBtn) { fcPronRecBtn.textContent = '🎤 Bấm để đọc'; fcPronRecBtn.classList.remove('listening'); }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        fcPronHeard.textContent = 'Trình duyệt không hỗ trợ ghi âm trực tiếp (cần mở qua https://).';
+        return;
+      }
+      if (fcSelfRecBtn) fcSelfRecBtn.textContent = '⏹ Dừng ghi âm';
+      fcPronBadge.className = 'fc-pron-badge listening';
+      fcPronBadge.style.background = '';
+      fcPronBadge.style.color = '';
+      fcPronBadge.textContent = 'Đang ghi âm...';
+      fcPronHeard.textContent = '🎙️ Đang thu âm trực tiếp (bấm "Dừng ghi âm" để nghe lại).';
+
+      navigator.mediaDevices.getUserMedia({ audio: true })
+        .then((stream) => {
+          fcMediaStream = stream;
+          fcAudioChunks = [];
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              fcAudioCtx = new AudioCtx();
+              const src = fcAudioCtx.createMediaStreamSource(stream);
+              const analyser = fcAudioCtx.createAnalyser();
+              analyser.fftSize = 256;
+              src.connect(analyser);
+              const buf = new Uint8Array(analyser.frequencyBinCount);
+              function tick() {
+                if (!fcMediaStream) return;
+                analyser.getByteFrequencyData(buf);
+                let sum = 0;
+                for (let i = 0; i < buf.length; i++) sum += buf[i];
+                const avg = sum / buf.length;
+                if (fcPronMeter) fcPronMeter.style.width = Math.min(100, Math.round(avg * 2.2)) + '%';
+                fcMeterRaf = requestAnimationFrame(tick);
+              }
+              tick();
+            }
+          } catch (e) {}
+
+          if (typeof MediaRecorder !== 'undefined') {
+            fcMediaRecorder = new MediaRecorder(stream);
+            fcMediaRecorder.ondataavailable = (ev) => {
+              if (ev.data && ev.data.size > 0) fcAudioChunks.push(ev.data);
+            };
+            fcMediaRecorder.onstop = () => {
+              if (fcAudioChunks.length) {
+                if (fcAudioUrl) URL.revokeObjectURL(fcAudioUrl);
+                const blob = new Blob(fcAudioChunks, { type: fcAudioChunks[0].type || 'audio/webm' });
+                fcAudioUrl = URL.createObjectURL(blob);
+                if (fcPronAudio) {
+                  fcPronAudio.src = fcAudioUrl;
+                  fcPronAudio.style.display = 'block';
+                }
+                fcPronBadge.className = 'fc-pron-badge good';
+                fcPronBadge.style.background = '';
+                fcPronBadge.style.color = '';
+                fcPronBadge.textContent = 'Micro OK!';
+                fcPronHeard.textContent = 'Ghi âm thành công! Bấm ▶ để nghe lại giọng bạn và so sánh với nút Mẫu.';
+              }
+            };
+            fcMediaRecorder.start();
+          } else {
+            fcPronHeard.textContent = 'Micro hoạt động bình thường (nhìn thanh xanh rung khi nói), nhưng máy chưa hỗ trợ lưu đoạn ghi âm.';
+          }
+        })
+        .catch((err) => {
+          stopSelfRecording();
+          fcPronBadge.className = 'fc-pron-badge low';
+          fcPronBadge.style.background = '';
+          fcPronBadge.style.color = '';
+          fcPronBadge.textContent = 'Lỗi quyền mic';
+          fcPronHeard.textContent = `Không mở được micro trực tiếp (${err && err.name ? err.name : 'Error'}). Hãy kiểm tra quyền Micrô của Chrome.`;
+        });
+    }
+
+    if (fcSelfRecBtn) {
+      fcSelfRecBtn.addEventListener('click', startSelfRecording);
+    }
+
+    if (fcPronToggleBtn) {
+      fcPronToggleBtn.addEventListener('click', () => setFcPronMode(!isFcPronMode));
+    }
+    if (fcPronRecBtn) {
+      fcPronRecBtn.addEventListener('click', startFcPronListening);
+    }
+    if (fcPronSampleBtn) {
+      fcPronSampleBtn.addEventListener('click', () => {
+        const entry = currentDictMatches[currentFcIdx];
+        if (entry && entry.item) speakChinese(entry.item.zh || '');
+      });
+    }
+    if (fcPronCloseBtn) {
+      fcPronCloseBtn.addEventListener('click', () => setFcPronMode(false));
+    }
+
     function openFlashcard(index) {
       if (!currentDictMatches.length) return;
       currentFcIdx = Math.max(0, Math.min(index, currentDictMatches.length - 1));
@@ -4881,6 +5672,8 @@
     }
 
     function closeFlashcard() {
+      if (typeof stopFcPronListening === 'function') stopFcPronListening();
+      if (typeof setFcPronMode === 'function' && isFcPronMode) setFcPronMode(false);
       if (isFcWriteMode) setFcWriteMode(false);
       flashcardModal.classList.remove('active');
     }
